@@ -1,0 +1,951 @@
+{
+    "openapi": "3.0.1",
+    "info": {
+        "title": "Spartan Rest API",
+        "description": "An API with simple CRUD Operations to practice Rest API",
+        "contact": {
+            "name": "Adam",
+            "email": "adam@cydeo.com"
+        },
+        "version": "1.0"
+    },
+    "servers": [
+        {
+            "url": "https://spartan-app-new-nonsecure.onrender.com",
+            "description": "Generated server url"
+        }
+    ],
+    "tags": [
+        {
+            "name": "Spartan API",
+            "description": "CRUD Operations for Spartans"
+        },
+        {
+            "name": "Hello API",
+            "description": "Hello Controller"
+        }
+    ],
+    "paths": {
+        "/api/v2/spartans/{id}": {
+            "get": {
+                "tags": [
+                    "Spartan API"
+                ],
+                "summary": "Find a Spartan based on the ID number.",
+                "operationId": "getSpartanById",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID number of the Spartan to retrieve.",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "404": {
+                        "description": "Spartan with the given ID number could not be found.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ExceptionWrapper"
+                                },
+                                "example": {
+                                    "message": "Spartan with the given ID number could not be found.",
+                                    "httpStatus": "NOT_FOUND",
+                                    "localDateTime": "2025-01-01T00:00:00.0000000"
+                                }
+                            }
+                        }
+                    },
+                    "200": {
+                        "description": "Successfully retrieved the Spartan.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseWrapper"
+                                },
+                                "example": {
+                                    "message": "Successfully retrieved the Spartan.",
+                                    "totalElement": 1,
+                                    "data": {
+                                        "id": 1,
+                                        "name": "Leonidas",
+                                        "gender": "Male",
+                                        "phone": "1234567890"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Action failed: An error occurred!",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ExceptionWrapper"
+                                },
+                                "example": {
+                                    "message": "Action failed: An error occurred!",
+                                    "httpStatus": "INTERNAL_SERVER_ERROR",
+                                    "localDateTime": "2025-01-01T00:00:00.0000000"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "Spartan API"
+                ],
+                "summary": "Update a Spartan.",
+                "operationId": "updateSpartan",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID number of the Spartan to update.",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SpartanDTO"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "404": {
+                        "description": "Spartan with the given ID number could not be found.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ExceptionWrapper"
+                                },
+                                "example": {
+                                    "message": "Spartan with the given ID number could not be found.",
+                                    "httpStatus": "NOT_FOUND",
+                                    "localDateTime": "2025-01-01T00:00:00.0000000"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Action failed: An error occurred!",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ExceptionWrapper"
+                                },
+                                "example": {
+                                    "message": "Action failed: An error occurred!",
+                                    "httpStatus": "INTERNAL_SERVER_ERROR",
+                                    "localDateTime": "2025-01-01T00:00:00.0000000"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid Input(s)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ExceptionWrapper"
+                                },
+                                "example": {
+                                    "message": "Invalid Input(s)",
+                                    "httpStatus": "BAD_REQUEST",
+                                    "localDateTime": "2025-01-01T00:00:00.0000000",
+                                    "errorCount": 3,
+                                    "validationExceptions": [
+                                        {
+                                            "errorField": "name",
+                                            "reason": "The name is required."
+                                        },
+                                        {
+                                            "errorField": "gender",
+                                            "reason": "The gender is required, and can only have 'Male' or 'Female' values."
+                                        },
+                                        {
+                                            "errorField": "phone",
+                                            "reason": "The phone number should be 10 to 13 characters long, and can only include digits."
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "200": {
+                        "description": "Successfully updated the Spartan.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseWrapper"
+                                },
+                                "example": {
+                                    "message": "Successfully updated the Spartan.",
+                                    "totalElement": 1,
+                                    "data": {
+                                        "id": 1,
+                                        "name": "Leonidas",
+                                        "gender": "Male",
+                                        "phone": "1234567890"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Spartan API"
+                ],
+                "summary": "Delete a Spartan based on the ID number.",
+                "operationId": "deleteSpartanById",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID number of the Spartan to delete.",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successfully deleted the Spartan.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseWrapper"
+                                },
+                                "example": {
+                                    "message": "Successfully deleted the Spartan."
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Spartan with the given ID number could not be found.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ExceptionWrapper"
+                                },
+                                "example": {
+                                    "message": "Spartan with the given ID number could not be found.",
+                                    "httpStatus": "NOT_FOUND",
+                                    "localDateTime": "2025-01-01T00:00:00.0000000"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Action failed: An error occurred!",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ExceptionWrapper"
+                                },
+                                "example": {
+                                    "message": "Action failed: An error occurred!",
+                                    "httpStatus": "INTERNAL_SERVER_ERROR",
+                                    "localDateTime": "2025-01-01T00:00:00.0000000"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Spartan with this ID number can not be deleted/already deleted.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ExceptionWrapper"
+                                },
+                                "example": {
+                                    "message": "Spartan with this ID number can not be deleted/already deleted.",
+                                    "httpStatus": "CONFLICT",
+                                    "localDateTime": "2025-01-01T00:00:00.0000000"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "patch": {
+                "tags": [
+                    "Spartan API"
+                ],
+                "summary": "Update a Spartan partially.",
+                "operationId": "updateSpartanPartially",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "ID number of the Spartan to update.",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "format": "int64"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SpartanPartialUpdateDTO"
+                            },
+                            "example": {
+                                "name": "Leonidas",
+                                "phone": "1234567890"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "404": {
+                        "description": "Spartan with the given ID number could not be found.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ExceptionWrapper"
+                                },
+                                "example": {
+                                    "message": "Spartan with the given ID number could not be found.",
+                                    "httpStatus": "NOT_FOUND",
+                                    "localDateTime": "2025-01-01T00:00:00.0000000"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Action failed: An error occurred!",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ExceptionWrapper"
+                                },
+                                "example": {
+                                    "message": "Action failed: An error occurred!",
+                                    "httpStatus": "INTERNAL_SERVER_ERROR",
+                                    "localDateTime": "2025-01-01T00:00:00.0000000"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid Input(s)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ExceptionWrapper"
+                                },
+                                "example": {
+                                    "message": "Invalid Input(s)",
+                                    "httpStatus": "BAD_REQUEST",
+                                    "localDateTime": "2025-01-01T00:00:00.0000000",
+                                    "errorCount": 3,
+                                    "validationExceptions": [
+                                        {
+                                            "errorField": "name",
+                                            "reason": "The name is required."
+                                        },
+                                        {
+                                            "errorField": "gender",
+                                            "reason": "The gender is required, and can only have 'Male' or 'Female' values."
+                                        },
+                                        {
+                                            "errorField": "phone",
+                                            "reason": "The phone number should be 10 to 13 characters long, and can only include digits."
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "200": {
+                        "description": "Successfully updated the Spartan.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseWrapper"
+                                },
+                                "example": {
+                                    "message": "Successfully updated the Spartan.",
+                                    "totalElement": 1,
+                                    "data": {
+                                        "id": 1,
+                                        "name": "Leonidas",
+                                        "gender": "Male",
+                                        "phone": "1234567890"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v2/spartans": {
+            "get": {
+                "tags": [
+                    "Spartan API"
+                ],
+                "summary": "Find all Spartans.",
+                "operationId": "getAllSpartans",
+                "responses": {
+                    "500": {
+                        "description": "Action failed: An error occurred!",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ExceptionWrapper"
+                                },
+                                "example": {
+                                    "message": "Action failed: An error occurred!",
+                                    "httpStatus": "INTERNAL_SERVER_ERROR",
+                                    "localDateTime": "2025-01-01T00:00:00.0000000"
+                                }
+                            }
+                        }
+                    },
+                    "200": {
+                        "description": "Successfully retrieved all the Spartans.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseWrapper"
+                                },
+                                "example": {
+                                    "message": "Successfully retrieved all the Spartans.",
+                                    "totalElement": 4,
+                                    "data": [
+                                        {
+                                            "id": 1,
+                                            "name": "Leonidas",
+                                            "gender": "Male",
+                                            "phone": "1234567890"
+                                        },
+                                        {
+                                            "id": 2,
+                                            "name": "Kalliope",
+                                            "gender": "Female",
+                                            "phone": "8527361480"
+                                        },
+                                        {
+                                            "id": 3,
+                                            "name": "Agesilaus",
+                                            "gender": "Male",
+                                            "phone": "9876543210"
+                                        },
+                                        {
+                                            "id": 4,
+                                            "name": "Pausanias",
+                                            "gender": "Female",
+                                            "phone": "1122334455"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Spartan API"
+                ],
+                "summary": "Create a new Spartan.",
+                "operationId": "createSpartan",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/SpartanDTO"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "409": {
+                        "description": "Spartan with this ID number already exists.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ExceptionWrapper"
+                                },
+                                "example": {
+                                    "message": "Spartan with this ID number already exists.",
+                                    "httpStatus": "CONFLICT",
+                                    "localDateTime": "2025-01-01T00:00:00.0000000"
+                                }
+                            }
+                        }
+                    },
+                    "201": {
+                        "description": "Successfully created the Spartan.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseWrapper"
+                                },
+                                "example": {
+                                    "message": "Successfully created the Spartan.",
+                                    "totalElement": 1,
+                                    "data": {
+                                        "id": 1,
+                                        "name": "Leonidas",
+                                        "gender": "Male",
+                                        "phone": "1234567890"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Action failed: An error occurred!",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ExceptionWrapper"
+                                },
+                                "example": {
+                                    "message": "Action failed: An error occurred!",
+                                    "httpStatus": "INTERNAL_SERVER_ERROR",
+                                    "localDateTime": "2025-01-01T00:00:00.0000000"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid Input(s)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ExceptionWrapper"
+                                },
+                                "example": {
+                                    "message": "Invalid Input(s)",
+                                    "httpStatus": "BAD_REQUEST",
+                                    "localDateTime": "2025-01-01T00:00:00.0000000",
+                                    "errorCount": 3,
+                                    "validationExceptions": [
+                                        {
+                                            "errorField": "name",
+                                            "reason": "The name is required."
+                                        },
+                                        {
+                                            "errorField": "gender",
+                                            "reason": "The gender is required, and can only have 'Male' or 'Female' values."
+                                        },
+                                        {
+                                            "errorField": "phone",
+                                            "reason": "The phone number should be 10 to 13 characters long, and can only include digits."
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v2/spartans/search": {
+            "get": {
+                "tags": [
+                    "Spartan API"
+                ],
+                "summary": "Search for Spartans.",
+                "operationId": "getAllSpartansBasedOnSearchCriteria",
+                "parameters": [
+                    {
+                        "name": "nameContains",
+                        "in": "query",
+                        "description": "Name contains",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "gender",
+                        "in": "query",
+                        "description": "Gender (Male/Female)",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successfully queried all the Spartans.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ResponseWrapper"
+                                },
+                                "example": {
+                                    "message": "Successfully queried all the Spartans.",
+                                    "totalElement": 4,
+                                    "data": [
+                                        {
+                                            "id": 1,
+                                            "name": "Leonidas",
+                                            "gender": "Male",
+                                            "phone": "1234567890"
+                                        },
+                                        {
+                                            "id": 2,
+                                            "name": "Kalliope",
+                                            "gender": "Female",
+                                            "phone": "8527361480"
+                                        },
+                                        {
+                                            "id": 3,
+                                            "name": "Agesilaus",
+                                            "gender": "Male",
+                                            "phone": "9876543210"
+                                        },
+                                        {
+                                            "id": 4,
+                                            "name": "Pausanias",
+                                            "gender": "Female",
+                                            "phone": "1122334455"
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid Input(s)",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ExceptionWrapper"
+                                },
+                                "example": {
+                                    "message": "Invalid Input(s)",
+                                    "httpStatus": "BAD_REQUEST",
+                                    "localDateTime": "2025-02-02T02:08:15.4063978",
+                                    "errorCount": 2,
+                                    "validationExceptions": [
+                                        {
+                                            "errorField": "name",
+                                            "reason": "The 'name contains' can not include only spaces, if provided."
+                                        },
+                                        {
+                                            "errorField": "gender",
+                                            "reason": "The gender can only have 'Male' or 'Female' values, if provided."
+                                        }
+                                    ]
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Action failed: An error occurred!",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ExceptionWrapper"
+                                },
+                                "example": {
+                                    "message": "Action failed: An error occurred!",
+                                    "httpStatus": "INTERNAL_SERVER_ERROR",
+                                    "localDateTime": "2025-01-01T00:00:00.0000000"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "/api/v2/hello": {
+            "get": {
+                "tags": [
+                    "Hello API"
+                ],
+                "operationId": "home",
+                "responses": {
+                    "200": {
+                        "description": "Hello World!",
+                        "content": {
+                            "text/plain": {
+                                "schema": {
+                                    "type": "string"
+                                },
+                                "example": "Hello World!"
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Action failed: An error occurred!",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ExceptionWrapper"
+                                },
+                                "example": {
+                                    "message": "Action failed: An error occurred!",
+                                    "httpStatus": "INTERNAL_SERVER_ERROR",
+                                    "localDateTime": "2025-01-01T00:00:00.0000000"
+                                }
+                            },
+                            "application/xml": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/ExceptionWrapper"
+                                },
+                                "example": "<ExceptionWrapper>\n \t<message>Action failed: An error occurred!</message>\n \t<httpStatus>INTERNAL_SERVER_ERROR</httpStatus>\n \t<localDateTime>2025-01-01T00:00:00.0000000</localDateTime>\n </ExceptionWrapper>\n"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "SpartanDTO": {
+                "required": [
+                    "gender",
+                    "name",
+                    "phone"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer",
+                        "description": "The ID number of a Spartan. It should not be inserted by the users.",
+                        "format": "int64",
+                        "readOnly": true
+                    },
+                    "name": {
+                        "type": "string",
+                        "description": "The name of a Spartan. It cannot be null.",
+                        "example": "Leonidas"
+                    },
+                    "gender": {
+                        "type": "string",
+                        "description": "The gender of a Spartan. It cannot be null. It can only be Male or Female.",
+                        "example": "Male",
+                        "enum": [
+                            "Male",
+                            "Female"
+                        ]
+                    },
+                    "phone": {
+                        "pattern": "^\\d{10,13}$",
+                        "type": "string",
+                        "description": "The phone number of a Spartan. It should be 10 to 13 characters long, and can only have numbers.",
+                        "example": "1234567890"
+                    }
+                },
+                "description": "A Spartan object."
+            },
+            "ExceptionWrapper": {
+                "type": "object",
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    },
+                    "httpStatus": {
+                        "type": "string",
+                        "enum": [
+                            "100 CONTINUE",
+                            "101 SWITCHING_PROTOCOLS",
+                            "102 PROCESSING",
+                            "103 EARLY_HINTS",
+                            "103 CHECKPOINT",
+                            "200 OK",
+                            "201 CREATED",
+                            "202 ACCEPTED",
+                            "203 NON_AUTHORITATIVE_INFORMATION",
+                            "204 NO_CONTENT",
+                            "205 RESET_CONTENT",
+                            "206 PARTIAL_CONTENT",
+                            "207 MULTI_STATUS",
+                            "208 ALREADY_REPORTED",
+                            "226 IM_USED",
+                            "300 MULTIPLE_CHOICES",
+                            "301 MOVED_PERMANENTLY",
+                            "302 FOUND",
+                            "302 MOVED_TEMPORARILY",
+                            "303 SEE_OTHER",
+                            "304 NOT_MODIFIED",
+                            "305 USE_PROXY",
+                            "307 TEMPORARY_REDIRECT",
+                            "308 PERMANENT_REDIRECT",
+                            "400 BAD_REQUEST",
+                            "401 UNAUTHORIZED",
+                            "402 PAYMENT_REQUIRED",
+                            "403 FORBIDDEN",
+                            "404 NOT_FOUND",
+                            "405 METHOD_NOT_ALLOWED",
+                            "406 NOT_ACCEPTABLE",
+                            "407 PROXY_AUTHENTICATION_REQUIRED",
+                            "408 REQUEST_TIMEOUT",
+                            "409 CONFLICT",
+                            "410 GONE",
+                            "411 LENGTH_REQUIRED",
+                            "412 PRECONDITION_FAILED",
+                            "413 PAYLOAD_TOO_LARGE",
+                            "413 REQUEST_ENTITY_TOO_LARGE",
+                            "414 URI_TOO_LONG",
+                            "414 REQUEST_URI_TOO_LONG",
+                            "415 UNSUPPORTED_MEDIA_TYPE",
+                            "416 REQUESTED_RANGE_NOT_SATISFIABLE",
+                            "417 EXPECTATION_FAILED",
+                            "418 I_AM_A_TEAPOT",
+                            "419 INSUFFICIENT_SPACE_ON_RESOURCE",
+                            "420 METHOD_FAILURE",
+                            "421 DESTINATION_LOCKED",
+                            "422 UNPROCESSABLE_ENTITY",
+                            "423 LOCKED",
+                            "424 FAILED_DEPENDENCY",
+                            "425 TOO_EARLY",
+                            "426 UPGRADE_REQUIRED",
+                            "428 PRECONDITION_REQUIRED",
+                            "429 TOO_MANY_REQUESTS",
+                            "431 REQUEST_HEADER_FIELDS_TOO_LARGE",
+                            "451 UNAVAILABLE_FOR_LEGAL_REASONS",
+                            "500 INTERNAL_SERVER_ERROR",
+                            "501 NOT_IMPLEMENTED",
+                            "502 BAD_GATEWAY",
+                            "503 SERVICE_UNAVAILABLE",
+                            "504 GATEWAY_TIMEOUT",
+                            "505 HTTP_VERSION_NOT_SUPPORTED",
+                            "506 VARIANT_ALSO_NEGOTIATES",
+                            "507 INSUFFICIENT_STORAGE",
+                            "508 LOOP_DETECTED",
+                            "509 BANDWIDTH_LIMIT_EXCEEDED",
+                            "510 NOT_EXTENDED",
+                            "511 NETWORK_AUTHENTICATION_REQUIRED"
+                        ]
+                    },
+                    "localDateTime": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "errorCount": {
+                        "type": "integer",
+                        "format": "int32",
+                        "nullable": true
+                    },
+                    "validationExceptions": {
+                        "type": "array",
+                        "nullable": true,
+                        "items": {
+                            "$ref": "#/components/schemas/ValidationExceptionWrapper"
+                        }
+                    }
+                }
+            },
+            "ValidationExceptionWrapper": {
+                "type": "object",
+                "properties": {
+                    "errorField": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "rejectedValue": {
+                        "type": "object",
+                        "nullable": true
+                    },
+                    "reason": {
+                        "type": "string",
+                        "nullable": true
+                    }
+                },
+                "nullable": true
+            },
+            "ResponseWrapper": {
+                "type": "object",
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "description": "The success or fail message that shows the result of the request."
+                    },
+                    "totalElement": {
+                        "type": "integer",
+                        "description": "The total number of result data returned.",
+                        "format": "int32",
+                        "nullable": true,
+                        "example": 1
+                    },
+                    "data": {
+                        "type": "object",
+                        "nullable": true,
+                        "oneOf": [
+                            {
+                                "$ref": "#/components/schemas/SpartanDTO"
+                            },
+                            {
+                                "$ref": "#/components/schemas/SpartanDTOList"
+                            }
+                        ]
+                    }
+                }
+            },
+            "SpartanDTOList": {
+                "type": "object",
+                "properties": {
+                    "spartanList": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/SpartanDTO"
+                        }
+                    }
+                },
+                "description": "A list of Spartan objects."
+            },
+            "SpartanPartialUpdateDTO": {
+                "type": "object",
+                "properties": {
+                    "name": {
+                        "type": "string",
+                        "description": "The name of a Spartan. It cannot be empty/blank, if provided.",
+                        "nullable": true,
+                        "example": "Leonidas"
+                    },
+                    "gender": {
+                        "type": "string",
+                        "description": "The gender of a Spartan. It can only be Male or Female, if provided.",
+                        "nullable": true,
+                        "example": "Male",
+                        "enum": [
+                            "Male",
+                            "Female"
+                        ]
+                    },
+                    "phone": {
+                        "type": "string",
+                        "description": "The phone number of a Spartan. It should be 10 to 13 characters long, and can only have numbers.",
+                        "nullable": true,
+                        "example": "1234567890"
+                    }
+                }
+            }
+        }
+    }
+}

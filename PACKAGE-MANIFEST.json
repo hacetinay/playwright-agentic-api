@@ -1,0 +1,23 @@
+{
+  "package": "api-test-agent-pack",
+  "version": "1.0.0",
+  "purpose": "Agent instructions and deterministic scripts for an existing Playwright TypeScript Cucumber.js API test framework",
+  "agents": [
+    ".github/agents/swagger-analyzer.agent.md",
+    ".github/agents/test-designer.agent.md",
+    ".github/agents/api-test-reviewer.agent.md",
+    ".github/agents/api-automation-developer.agent.md",
+    ".github/agents/api-execution.agent.md"
+  ],
+  "scripts": [
+    "scripts/validate-openapi.mjs",
+    "scripts/build-inventory.mjs",
+    "scripts/compare-openapi.mjs",
+    "scripts/validate-gherkin.mjs",
+    "scripts/validate-step-consistency.mjs",
+    "scripts/validate-tags.mjs",
+    "scripts/generate-traceability.mjs"
+  ],
+  "framework_scaffolding_included": false,
+  "runtime": "Node.js built-in modules only"
+}

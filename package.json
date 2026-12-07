@@ -1,0 +1,24 @@
+{
+  "name": "playwright-agentic-api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test:ui": "cucumber-js --profile default",
+    "test:api": "cucumber-js --profile api",
+    "test:tags": "npm run test:api -- --tags \"@spartan-get\""
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@cucumber/cucumber": "^13.3.0",
+    "dotenv": "^18.0.10",
+    "playwright": "^1.65.1"
+  }
+}
